@@ -43,9 +43,11 @@ test('the notice is a valid version, lower than the one installed', () => {
 	for (const installed of ['1.4.0', '1.4.4', '1.5.3']) {
 		const shown = notice(installed, '1.6.0').match(/^version: '(.+)'$/m)[1];
 		assert.match(shown, rule);
+		assert.ok(shown.length < 85, 'Windows would cut the address');
 		assert.ok(shown.startsWith(`${installed}-`));
-		assert.ok(shown.includes('install-1.6.0-') && shown.endsWith('download.pharmaspot.patternsdigital.com'));
+		assert.ok(shown.includes('Get-1.6.0-') && shown.endsWith('download.pharmaspot.patternsdigital.com'));
 	}
+	assert.ok(notice('1.5.10', '1.6.10').match(/'(.+)'/)[1].length < 85);
 	assert.match(notice('1.6.0', '1.6.0'), /^version: '1\.6\.0'$/m);
 	assert.match(notice('1.7.0', '1.6.0'), /^version: '1\.7\.0'$/m);
 	assert.match(notice("1.5.3'x", '1.6.0'), /^version: '0\.0\.0-/);
@@ -66,7 +68,7 @@ test('every address an old version asks for is answered', async () => {
 	for (const path of ['/update/win32/1.5.3/latest.yml?noCache=1abc', '/update/darwin/1.5.0/latest-mac.yml', '/update/linux/1.4.4/latest-linux.yml', '/update/linux/1.4.4/latest-linux-arm64.yml']) {
 		const response = await get(path);
 		assert.equal(response.status, 200, path);
-		assert.match(await response.text(), /NOT-SAFE/);
+		assert.match(await response.text(), /OLD-and-UNSAFE/);
 	}
 });
 
