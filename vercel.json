@@ -3,7 +3,7 @@
   "framework": null,
   "installCommand": "",
   "buildCommand": "",
-  "outputDirectory": ".",
+  "outputDirectory": "public",
   "functions": { "api/index.js": { "maxDuration": 10 } },
   "rewrites": [{ "source": "/(.*)", "destination": "/api" }]
 }

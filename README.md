@@ -26,6 +26,13 @@ npm test
 npm start
 ```
 
-Vercel publishes every commit on `master`.
+Publish with the Vercel tool. The project is `update-center`. Try a copy first:
+
+```sh
+vercel deploy
+vercel deploy --prod
+```
+
+Everything in `public` can be downloaded from the site. Nothing else can.
 
 This began as a fork of [Hazel](https://github.com/vercel/hazel) (MIT).
