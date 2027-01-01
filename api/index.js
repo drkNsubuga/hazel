@@ -1,3 +1,1 @@
-const server = require('../lib/server');
-
-module.exports = server
+export { answer as default } from '../lib/server.js';
