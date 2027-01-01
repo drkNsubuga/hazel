@@ -90,4 +90,5 @@ test('the page offers every installer', async () => {
 	assert.equal(response.status, 200);
 	for (const end of ['.Setup.exe', '-arm64.dmg', '_amd64.deb', '.x86_64.rpm']) assert.ok(text.includes(`${end}"`), end);
 	assert.doesNotMatch(text, /undefined|NaN/);
+	for (const help of ['%APPDATA%\\POS', '%APPDATA%\\PharmaSpot', 'Windows 7, 8 or 8.1', 'id="install"', 'id="from-1-3-2"', 'id="requirements"']) assert.ok(text.includes(help), help);
 });
